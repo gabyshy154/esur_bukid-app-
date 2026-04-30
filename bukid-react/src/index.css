@@ -1,0 +1,137 @@
+/* ============================================================
+   Bukid App — Global CSS
+   Earthy, organic design system. Baloo 2 + DM Sans.
+   ============================================================ */
+
+:root {
+  /* --- Core palette --- */
+  --green-900: #0f3a1d;
+  --green-800: #1a5c2e;
+  --green-700: #236b38;
+  --green-600: #2d8c4e;
+  --green-500: #3da862;
+  --green-400: #5aaa72;
+  --green-200: #b8dfc5;
+  --green-100: #d8f0e0;
+  --green-50:  #edf8f2;
+
+  --amber-600: #c47d0e;
+  --amber-500: #f5a623;
+  --amber-400: #f7bb55;
+  --amber-100: #fff3d6;
+  --amber-50:  #fffbf0;
+
+  --soil-800: #3d2b1f;
+  --soil-700: #5c3d2e;
+  --soil-500: #8b6347;
+  --soil-200: #d4b8a8;
+  --soil-100: #ede0d8;
+  --soil-50:  #faf5f0;
+
+  --sky-600: #1a6fa3;
+  --sky-500: #2e90d4;
+  --sky-100: #daeeff;
+  --sky-50:  #f0f8ff;
+
+  --red-600: #b83232;
+  --red-100: #ffe0e0;
+
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-600: #4b5563;
+  --gray-900: #111827;
+
+  /* --- Semantic --- */
+  --bg-page:    #f6f1eb;
+  --bg-surface: #ffffff;
+  --bg-muted:   #f0ebe3;
+  --text-primary:   var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-muted:     var(--gray-400);
+  --border:     #e2ddd6;
+  --border-strong: #c8c2b8;
+
+  /* --- Typography --- */
+  --font-display: 'Baloo 2', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* --- Radii --- */
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  18px;
+  --r-xl:  24px;
+  --r-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.09), 0 0 0 1px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04);
+
+  /* --- Layout --- */
+  --sidebar-w: 240px;
+  --content-max: 1100px;
+  --header-h: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+img { max-width: 100%; display: block; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+/* --- Utility classes --- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
+
+/* --- Page fade-in animation --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeUp 0.35s ease both;
+}
+
+/* Stagger children */
+.animate-in > *:nth-child(1) { animation-delay: 0.04s; }
+.animate-in > *:nth-child(2) { animation-delay: 0.08s; }
+.animate-in > *:nth-child(3) { animation-delay: 0.12s; }
+.animate-in > *:nth-child(4) { animation-delay: 0.16s; }
+.animate-in > *:nth-child(5) { animation-delay: 0.20s; }
+.animate-in > *:nth-child(6) { animation-delay: 0.24s; }
+
+/* --- Toast --- */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) translateX(-50%); }
+  to   { opacity: 1; transform: translateY(0)    translateX(-50%); }
+}
